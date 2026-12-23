@@ -5219,6 +5219,11 @@ class SidebandCore():
 
             else:
                 self.lxm_ingest(message)
+                try:
+                    from .custom_rnode_feed import push_feed_to_rnode
+                    push_feed_to_rnode(self, message)
+                except Exception:
+                    pass
 
         except Exception as e:
             RNS.log("Error while ingesting LXMF message "+RNS.prettyhexrep(message.hash)+" to database: "+str(e), RNS.LOG_ERROR)
