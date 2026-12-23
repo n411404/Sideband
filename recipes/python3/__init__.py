@@ -190,6 +190,12 @@ class Python3Recipe(TargetPythonRecipe):
     def link_root(self, arch_name):
         return join(self.get_build_dir(arch_name), 'android-build')
 
+    def get_python_root(self, arch):
+        return join(self.get_build_dir(arch.arch), 'android-build', 'android-root')
+
+    def get_android_python_exe(self, arch):
+        return join(self.get_python_root(arch), 'bin', self.name)
+
     def should_build(self, arch):
         return not Path(self.link_root(arch.arch), self._libpython).is_file()
 
