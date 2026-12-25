@@ -68,7 +68,7 @@ class SidebandService():
         try:
             if android_api_version < 26: return
             else:
-                package_name = "io.unsigned.sideband"
+                package_name = "io.unsigned.sidebandcustom"
                 silent_contexts = ["incoming_call"]
 
                 if not self.notification_service:
@@ -170,7 +170,7 @@ class SidebandService():
         return True
 
     def update_power_restrictions(self):
-        package_name = "io.unsigned.sideband"
+        package_name = "io.unsigned.sidebandcustom"
         if RNS.vendor.platformutils.is_android():
             if android_api_version >= 28:
                 if self.power_manager != None:
