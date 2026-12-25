@@ -108,6 +108,9 @@ docker run --rm \
     # 3. Finaler APK-Build
     echo '[*] Baue finale APK (${BUILD_TYPE})...'
     buildozer android ${BUILD_TYPE}
+
+    # Dateirechte wieder auf den Host-User zurücksetzen
+    chown -R $(id -u):$(id -g) /home/user/hostcwd/sbapp/.buildozer /home/user/hostcwd/.buildozer-cache /home/user/hostcwd/sbapp/bin 2>/dev/null || true
   "
 
 echo
