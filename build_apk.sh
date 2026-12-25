@@ -96,6 +96,12 @@ docker run --rm \
       patchelf --replace-needed libcodec2.so.1.2 libcodec2.so \"\$PYCODEC2\" || true
     fi
 
+    # Fix cryptography/_rust.abi3.so: libpython3.so -> libpython3.11.so
+    RUST_SO=\"\${DIST_DIR}/_python_bundle__arm64-v8a/_python_bundle/site-packages/cryptography/hazmat/bindings/_rust.abi3.so\"
+    if [[ -f \"\$RUST_SO\" ]]; then
+      patchelf --replace-needed libpython3.so libpython3.11.so \"\$RUST_SO\" || true
+    fi
+
     mkdir -p \"\${DIST_DIR}/src/main/res/xml\" \"\${DIST_DIR}/templates\"
     cp patches/device_filter.xml \"\${DIST_DIR}/src/main/res/xml/\"
     cp patches/file_paths.xml \"\${DIST_DIR}/src/main/res/xml/\"
