@@ -95,7 +95,7 @@ def apply_ui_scale():
     try:
         if RNS.vendor.platformutils.is_android():
             import plyer
-            ui_scale_path = os.path.join(plyer.storagepath.get_application_dir(), "io.unsigned.sidebandcustom", "files", "app_storage", "ui_scale")
+            ui_scale_path = os.path.join(plyer.storagepath.get_application_dir(), "io.github.n411404.sideband", "files", "app_storage", "ui_scale")
         else:
             if config_path == None:
                 import sbapp.plyer as plyer
@@ -514,7 +514,7 @@ class SidebandApp(MDApp):
     PAUSED   = 0x02
     STOPPING = 0x03
 
-    PKGNAME  = "io.unsigned.sidebandcustom"
+    PKGNAME  = "io.github.n411404.sideband"
 
     SERVICE_TIMEOUT = 30
 
@@ -654,7 +654,7 @@ class SidebandApp(MDApp):
 
         RNS.log("Launching platform-specific service for RNS and LXMF")
         if RNS.vendor.platformutils.get_platform() == "android":
-            self.android_service = autoclass('io.unsigned.sidebandcustom.ServiceSidebandservice')
+            self.android_service = autoclass('io.github.n411404.sideband.ServiceSidebandservice')
             mActivity = autoclass('org.kivy.android.PythonActivity').mActivity
             argument = self.app_dir
             self.android_service.start(mActivity, argument)
@@ -777,7 +777,7 @@ class SidebandApp(MDApp):
 
                     requestIntent = Intent()
                     requestIntent.setAction(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
-                    requestIntent.setData(Uri.parse("package:io.unsigned.sidebandcustom"))
+                    requestIntent.setData(Uri.parse("package:io.github.n411404.sideband"))
                     mActivity.startActivity(requestIntent)
                 Clock.schedule_once(pm_job, 1.5)
 
@@ -1032,7 +1032,7 @@ class SidebandApp(MDApp):
                     image.save(file_path)
 
                 i_file = File(file_path)
-                image_uri = FileProvider.getUriForFile(mActivity, "io.unsigned.sidebandcustom.provider", i_file)
+                image_uri = FileProvider.getUriForFile(mActivity, "io.github.n411404.sideband.provider", i_file)
 
                 shareIntent = Intent()
                 shareIntent.setAction(Intent.ACTION_SEND)

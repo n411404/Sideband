@@ -146,7 +146,7 @@
 
     <provider
         android:name="androidx.core.content.FileProvider"
-        android:authorities="io.unsigned.sidebandcustom.provider"
+        android:authorities="io.github.n411404.sideband.provider"
         android:exported="false"
         android:grantUriPermissions="true">
         <!-- ressource file to create -->

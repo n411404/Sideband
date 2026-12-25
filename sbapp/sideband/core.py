@@ -220,7 +220,7 @@ class SidebandCore():
             core_path      = core_path.replace("core.pyc", "core.py")
 
         if RNS.vendor.platformutils.is_android():
-            self.app_dir = os.path.join(android_app_dir, "io.unsigned.sidebandcustom", "files")
+            self.app_dir = os.path.join(android_app_dir, "io.github.n411404.sideband", "files")
             self.cache_dir = os.path.join(self.app_dir, "cache")
             self.rns_configdir = os.path.join(self.app_dir, "app_storage", "reticulum")
             self.asset_dir     = os.path.join(self.app_dir, "app", "assets")

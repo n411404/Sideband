@@ -2,10 +2,11 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DIST_NAME="sidebandcustom"
+DIST_NAME="sideband"
+PKG_ID="io.github.n411404.sideband"
 BUILD_TYPE="${1:-debug}" # debug oder release
 
-mkdir -p "${SCRIPT_DIR}/.buildozer-cache/rustup" "${SCRIPT_DIR}/.buildozer-cache/cargo"
+mkdir -p "${SCRIPT_DIR}/.buildozer-cache/rustup" "${SCRIPT_DIR}/.buildozer-cache/cargo" "${SCRIPT_DIR}/.buildozer-cache/android-debug-key"
 
 echo "[*] Starte Sideband APK-Build (${BUILD_TYPE}) im Docker-Container..."
 docker run --rm \
@@ -14,6 +15,7 @@ docker run --rm \
   -v "${SCRIPT_DIR}/.buildozer-cache:/root/.buildozer" \
   -v "${SCRIPT_DIR}/.buildozer-cache/rustup:/root/.rustup" \
   -v "${SCRIPT_DIR}/.buildozer-cache/cargo:/root/.cargo" \
+  -v "${SCRIPT_DIR}/.buildozer-cache/android-debug-key:/root/.android" \
   -v "${SCRIPT_DIR}/../LXST:/home/markqvist/Information/Source/LXST" \
   -w /home/user/hostcwd/sbapp \
   kivy/buildozer:latest \
@@ -21,6 +23,7 @@ docker run --rm \
     set -euo pipefail
     export DEBIAN_FRONTEND=noninteractive
     export PATH=\"/root/.cargo/bin:\$PATH\"
+    git config --global --add safe.directory '*'
     if ! command -v patchelf >/dev/null 2>&1; then
       apt-get update -qq && apt-get install -y -qq patchelf libogg-dev libopus-dev curl >/dev/null
     fi
@@ -108,8 +111,8 @@ docker run --rm \
     cp patches/AndroidManifest.tmpl.xml \"\${DIST_DIR}/templates/\"
     cp patches/p4a_build.py \"\${DIST_DIR}/build.py\"
 
-    # Paketnamen in den gepatchten Java-Dateien auf io.unsigned.${DIST_NAME} anpassen
-    find \"\${DIST_DIR}/src\" -name '*.java' -exec sed -i \"s/io\\.unsigned\\.sideband\\./io.unsigned.${DIST_NAME}./g\" {} +
+    # Paketnamen in den gepatchten Java-Dateien auf ${PKG_ID} anpassen
+    find \"\${DIST_DIR}/src\" -name '*.java' -exec sed -i \"s/io\\.unsigned\\.sideband\\./${PKG_ID}./g\" {} +
 
     # 3. Finaler APK-Build
     echo '[*] Baue finale APK (${BUILD_TYPE})...'

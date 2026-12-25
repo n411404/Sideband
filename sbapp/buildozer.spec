@@ -1,7 +1,7 @@
 [app]
 title = Sideband Custom
-package.name = sidebandcustom
-package.domain = io.unsigned
+package.name = sideband
+package.domain = io.github.n411404
 
 source.dir = .
 source.include_exts = py,png,jpg,jpeg,webp,ttf,kv,pyi,typed,so,0,1,2,3,atlas,frag,html,css,js,whl,zip,gz,woff2,pdf,epub,pgm,opus,h,c
